@@ -166,10 +166,13 @@ input{font-size:16px;padding:9px 12px;border-radius:10px;border:2px solid #1e88c
 #form label{font-size:12.5px}
 #form .how{font-size:12px;line-height:1.35}
 #form .go{min-height:46px;font-size:18px}
-@media (max-height:700px){#form .how{display:none}#form p.tc{margin-top:-6px}.card{gap:8px;padding:14px}.card h2{font-size:25px}.badge{width:64px!important;height:64px!important;font-size:21px!important}.alt{min-height:40px}.go{min-height:46px}.stats b{font-size:17px}}
+@media (max-height:700px){#form .how{display:none}#form #sub{font-size:13px;margin-top:-4px}#form p.tc{margin-top:-6px}.card{gap:8px;padding:14px}.card h2{font-size:25px}.badge{width:64px!important;height:64px!important;font-size:21px!important}.alt{min-height:40px}.go{min-height:46px}.stats b{font-size:17px}}
 .card p.by{margin:2px 0 0;text-align:center;font-size:12.5px;font-weight:700;color:#5e35b1;border-top:1px dashed #b39ddb;padding-top:6px}
 .card p.by span{color:#c2185b;white-space:nowrap}
+#form h2.ttl{text-align:center;}
+#form p.wfp{margin:-6px 0 0;text-align:center;font-size:16px;font-weight:800;letter-spacing:.5px;color:#e65100}
 #form h2.ttl{font-size:clamp(19px,5.6vw,24px);white-space:nowrap;line-height:1.15}
+@media (max-height:600px){#form #sub{display:none}#form .chips button{min-height:30px;padding:2px 8px}#form{gap:5px}}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes slide{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
 @keyframes pop{0%{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1.12)}100%{transform:scale(1)}}
@@ -196,6 +199,7 @@ input{font-size:16px;padding:9px 12px;border-radius:10px;border:2px solid #1e88c
   <div class="ov" id="start">
    <form class="card" id="form">
     <h2 class="ttl">Road to S.M, S.S.M &amp; A.M</h2>
+    <p class="wfp">Work for PROMOTIONS</p>
     <p id="sub">Climb from Sales Representative to Sales Manager.</p>
     <div class="tgt"><div><b id="t1">16 Lac</b><span id="t1s">business target</span></div><div><b id="t2">15</b><span id="t2s">policies needed</span></div></div>
     <p class="tc">Terms and Conditions may apply</p>
