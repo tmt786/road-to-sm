@@ -129,6 +129,31 @@ input{font-size:16px;padding:9px 12px;border-radius:10px;border:2px solid #1e88c
 .how{color:#3b5f7d}.how li::marker{color:#ec407a}
 .how li:nth-child(1)::marker{color:#1e88c8}.how li:nth-child(3)::marker{color:#ff9800}
 .badge{background:radial-gradient(circle at 35% 30%,#fff3b0,#ffb300 60%,#ff8f00);box-shadow:0 0 0 6px #ffc83d55,0 8px 18px #ff8f0055}
+.card{animation:rise .45s ease-out both}
+.card>*{animation:rise .5s ease-out both}
+.card>:nth-child(2){animation-delay:.06s}.card>:nth-child(3){animation-delay:.12s}.card>:nth-child(4){animation-delay:.18s}.card>:nth-child(5){animation-delay:.24s}.card>:nth-child(6){animation-delay:.3s}.card>:nth-child(7){animation-delay:.36s}.card>:nth-child(8){animation-delay:.42s}.card>:nth-child(9){animation-delay:.48s}.card>:nth-child(n+10){animation-delay:.54s}
+.card h2{background-image:linear-gradient(90deg,#1565c0,#7e57c2,#e91e63,#7e57c2,#1565c0);background-size:200% auto;animation:rise .5s ease-out both,shine 4s linear infinite}
+.badge{animation:pop .7s cubic-bezier(.3,1.6,.5,1) both,glow 2.2s .7s ease-in-out infinite!important}
+.tgt div,.stats div{animation:pop .55s cubic-bezier(.3,1.5,.5,1) both}
+.tgt div+div,.stats div:nth-child(2){animation-delay:.12s}.stats div:nth-child(3){animation-delay:.24s}.stats div:nth-child(4){animation-delay:.36s}
+.stats{animation:none!important}.tgt{animation:none!important}
+.duty li{animation:slide .5s ease-out both}
+.duty li:nth-child(1){animation-delay:.3s}.duty li:nth-child(2){animation-delay:.5s}.duty li:nth-child(3){animation-delay:.7s}.duty li:nth-child(4){animation-delay:.9s}
+.duty{animation:none!important}
+.card p.tc{animation:rise .5s .3s both,pulse 2.4s 1s ease-in-out infinite}
+.go{position:relative;overflow:hidden}
+.go::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff99 50%,transparent 70%);transform:translateX(-130%);animation:sweep 3.2s 1s ease-in-out infinite;pointer-events:none}
+.go:disabled::after{display:none}
+.bump{animation:bump .45s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes slide{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes shine{to{background-position:-200% 0}}
+@keyframes glow{50%{box-shadow:0 0 0 14px #ffc83d2e,0 8px 22px #ff8f0077;transform:scale(1.05)}}
+@keyframes pulse{50%{opacity:.5}}
+@keyframes sweep{40%,100%{transform:translateX(130%)}}
+@keyframes bump{40%{transform:scale(1.3);color:#ffc83d}}
+.m em{display:inline-block}
 </style>
 <div class="wrap">
  <div class="box" id="box">
@@ -439,7 +464,10 @@ function showEnd(ok){
  $('end').hidden=false;$('again').focus();
 }
 
-function hud(){
+let lastHud='';
+function bump(el){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}
+function hud(){hud2();const k=$('tA').textContent+'|'+$('tP').textContent;if(lastHud&&k!==lastHud){bump($('tA'));bump($('tP'))}lastHud=k}
+function hud2(){
  if(g.stage===2){const tt=teamTotal(),q=qCount(),a=Math.min(1,tt/T2_AMT),p=Math.min(1,q/T2_Q);
   $('lA').textContent='Team';$('lP').textContent='S.R ready';
   $('mA').querySelector('b').style.width=a*100+'%';$('mP').querySelector('b').style.width=p*100+'%';
@@ -479,7 +507,7 @@ function drawBg(){
 }
 function drawBar(b){
  const y=SY(b.y);if(y<-40||y>H+40)return;
- if(b.i===0){cx.fillStyle='#08304d';cx.fillRect(0,y,W,H);cx.fillStyle='#ffc83d';cx.fillRect(0,y,W,5);cx.fillStyle='#d4efff';cx.font='700 13px "Baloo 2",sans-serif';cx.textAlign='center';cx.fillText(g.stage===2?'START · Your Office (Sales Manager)':'START · Sales Representative',W/2,y+28);cx.font='700 17px '+UR;cx.direction='rtl';cx.fillStyle='#ffc83d';cx.fillText('شاباش! تھوڑی اور ہمت کرو',W/2,y+64);cx.font='500 15px '+UR;cx.fillStyle='#fff';cx.fillText('محنت، مستقل مزاجی، کامیابی کی ضمانت',W/2,y+104);cx.direction='ltr';return}
+ if(b.i===0){cx.fillStyle='#08304d';cx.fillRect(0,y,W,H);cx.fillStyle='#ffc83d';cx.fillRect(0,y,W,5);cx.fillStyle='#d4efff';cx.font='700 13px "Baloo 2",sans-serif';cx.textAlign='center';cx.fillText(g.stage===2?'START · Your Office (Sales Manager)':'START · Sales Representative',W/2,y+28);cx.font='700 17px '+UR;cx.direction='rtl';cx.fillStyle='#ffc83d';{const pp=1+Math.sin(g.t*3)*.05;cx.save();cx.translate(W/2,y+64);cx.scale(pp,pp);cx.shadowColor='#ffc83d';cx.shadowBlur=8+Math.sin(g.t*3)*6;cx.fillText('شاباش! تھوڑی اور ہمت کرو',0,0);cx.restore()}cx.font='500 15px '+UR;cx.fillStyle='#fff';cx.fillText('محنت، مستقل مزاجی، کامیابی کی ضمانت',W/2,y+104);cx.direction='ltr';return}
  const nxt=b.i===g.cur+1;
  const col=b.done?'#4fc3f7':nxt?'#ffc83d':'#e3e9ee';
  const BW=bw(b);
@@ -635,7 +663,7 @@ function drawCeremony(){
  for(let i=0;i<14;i++){const u=(i+.5)/14,bx=u*W,by=28+24*4*u*(1-u)*.98;cx.fillStyle=['#ffc83d','#4fc3f7','#e53935','#43a047'][i%4];cx.beginPath();cx.moveTo(bx-8,by);cx.lineTo(bx+8,by);cx.lineTo(bx,by+15);cx.closePath();cx.fill()}
  // banner
  cx.fillStyle='#08304d';rr(28,62,304,96,12);cx.fill();cx.strokeStyle='#ffc83d';cx.lineWidth=3;rr(33,67,294,86,9);cx.stroke();
- cx.textAlign='center';cx.fillStyle='#ffc83d';cx.font='800 26px "Baloo 2",sans-serif';cx.fillText('Promotion Ceremony',W/2,100);
+ cx.textAlign='center';{const sx=((c*120)%520)-80,lg=cx.createLinearGradient(sx-60,0,sx+60,0);lg.addColorStop(0,'#ffc83d');lg.addColorStop(.5,'#fffbe6');lg.addColorStop(1,'#ffc83d');cx.fillStyle=lg}cx.font='800 26px "Baloo 2",sans-serif';cx.fillText('Promotion Ceremony',W/2,100);
  cx.fillStyle='#fff';cx.font='700 15px "Baloo 2",sans-serif';cx.fillText('Congratulations '+(g.name.length>18?g.name.slice(0,17)+'…':g.name),W/2,123);
  cx.fillStyle='#d4efff';cx.font='600 13px "Baloo 2",sans-serif';cx.fillText(g.stage===2?'Sales Manager → Senior Sales Manager':'Sales Representative → Sales Manager',W/2,143);
  // plant
@@ -668,10 +696,13 @@ function drawCeremony(){
  for(const p of g.cf){cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-3,-5,6,10);cx.restore()}
  // caption
  const cap=c<2.2?'The office ceremony begins':c<3.9?(g.stage===2?'Garland for the new S.S.M':'Garland for the winner'):c<4.9&&g.stage===2?'Garlands for the qualified S.R team':c<5.8?'Promotion File handed over':g.stage===2?'Promoted to Senior Sales Manager!':'Promoted to Sales Manager!';
+ if(cap!==g.capTxt){g.capTxt=cap;g.capT=c}
+ const ce=Math.min(1,(c-g.capT)/.45),ee=1-Math.pow(1-ce,3),ox=(1-ee)*-W*.9,cs=c>5.8?1+Math.sin(c*6)*.03:1;
+ cx.save();cx.translate(W/2+ox,188);cx.scale(cs,cs);cx.globalAlpha=ee;
  cx.font='800 17px "Baloo 2",sans-serif';const tw=cx.measureText(cap).width+30;
- cx.fillStyle=c<5.8?'#08304dd9':'#ffc83d';rr(W/2-tw/2,172,tw,32,16);cx.fill();
- cx.fillStyle=c<5.8?'#fff':'#08304d';cx.textAlign='center';cx.fillText(cap,W/2,194);
- if(c>5.8){cx.font='700 22px '+UR;cx.direction='rtl';cx.lineWidth=5;cx.strokeStyle='#08304d';cx.strokeText('مبارک ہو!',W/2,244);cx.fillStyle='#ffc83d';cx.fillText('مبارک ہو!',W/2,244);cx.direction='ltr'}
+ cx.fillStyle=c<5.8?'#08304dd9':'#ffc83d';rr(-tw/2,-16,tw,32,16);cx.fill();
+ cx.fillStyle=c<5.8?'#fff':'#08304d';cx.textAlign='center';cx.fillText(cap,0,6);cx.restore();
+ if(c>5.8){const mt=c-5.8,ms=mt<.4?.2+mt/.4*1.1:1.08+Math.sin(mt*5)*.08;cx.save();cx.translate(W/2,244);cx.scale(ms,ms);cx.rotate(Math.sin(mt*3)*.05);cx.font='700 22px '+UR;cx.direction='rtl';cx.textAlign='center';cx.lineWidth=5;cx.strokeStyle='#08304d';cx.strokeText('مبارک ہو!',0,0);cx.fillStyle=`hsl(${45+Math.sin(mt*4)*12},100%,60%)`;cx.fillText('مبارک ہو!',0,0);cx.direction='ltr';cx.restore()}
  // camera flash
  if(g.flash>0){cx.fillStyle=`rgba(255,255,255,${g.flash*.55})`;cx.fillRect(0,0,W,H)}
 }
@@ -723,10 +754,10 @@ function draw(){
  drawRain();drawPerson();
  for(const p of g.pt){if(p.t<0)continue;cx.globalAlpha=Math.max(0,1-p.t/(p.conf?4:1));cx.fillStyle=p.c;if(p.conf){cx.save();cx.translate(p.x,SY(p.y));cx.rotate(p.t*6+p.x);cx.fillRect(-3,-5,6,10);cx.restore()}else cx.fillRect(p.x-2,SY(p.y)-2,4,4)}
  cx.globalAlpha=1;
- for(const f of g.fl){const a=1-f.t/1.3,y=SY(f.y)-f.t*40;cx.globalAlpha=a;cx.textAlign='center';cx.font='800 22px "Baloo 2",sans-serif';cx.lineWidth=4;cx.strokeStyle='#08304d';cx.strokeText(f.txt,f.x,y);cx.fillStyle=f.c;cx.fillText(f.txt,f.x,y);cx.font='700 13px "Baloo 2",sans-serif';cx.strokeText(f.sub,f.x,y+17);cx.fillStyle='#fff';cx.fillText(f.sub,f.x,y+17)}
+ for(const f of g.fl){if(f.t<0)continue;const a=Math.min(1,1.6-f.t/1.3*1.6),y=SY(f.y)-f.t*40,sc=f.t<.18?.3+f.t/.18:f.t<.32?1.3-(f.t-.18)/.14*.3:1;cx.save();cx.translate(f.x,y);cx.scale(sc,sc);cx.translate(-f.x,-y);cx.globalAlpha=Math.max(0,a);cx.textAlign='center';cx.font='800 22px "Baloo 2",sans-serif';cx.lineWidth=4;cx.strokeStyle='#08304d';cx.strokeText(f.txt,f.x,y);cx.fillStyle=f.c;cx.fillText(f.txt,f.x,y);cx.font='700 13px "Baloo 2",sans-serif';cx.strokeText(f.sub,f.x,y+17);cx.fillStyle='#fff';cx.fillText(f.sub,f.x,y+17);cx.restore()}
  cx.globalAlpha=1;
  if(!g.over&&g.cur===0&&g.t<4){cx.fillStyle='#08304d';cx.font='700 15px "Baloo 2",sans-serif';cx.textAlign='center';cx.fillText(g.stage===2?'Help your team climb · tap to jump':'Tap to jump when the gold bar is above you',W/2,150)}
- if(g.win){cx.fillStyle='#ffc83d';cx.font='800 30px "Baloo 2",sans-serif';cx.textAlign='center';cx.lineWidth=6;cx.strokeStyle='#08304d';const pt=g.stage===2?'TEAM TARGET DONE!':'PROMOTED!';cx.strokeText(pt,W/2,200);cx.fillText(pt,W/2,200)}
+ if(g.win){const wt=g.winT,sc=wt<.35?.2+wt/.35*1.1:1.3-Math.min(.3,(wt-.35)*1.5)+Math.sin(wt*8)*.04;cx.save();cx.translate(W/2,200);cx.scale(sc,sc);cx.rotate(Math.sin(wt*5)*.04);cx.fillStyle=`hsl(${45+Math.sin(wt*4)*15},100%,${58+Math.sin(wt*6)*8}%)`;cx.font='800 30px "Baloo 2",sans-serif';cx.textAlign='center';cx.lineWidth=6;cx.strokeStyle='#08304d';const pt=g.stage===2?'TEAM TARGET DONE!':'PROMOTED!';cx.strokeText(pt,0,0);cx.fillText(pt,0,0);cx.restore()}
  cx.restore();
 }
 
