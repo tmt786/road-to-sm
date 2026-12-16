@@ -190,6 +190,13 @@ input{font-size:16px;padding:9px 12px;border-radius:10px;border:2px solid #1e88c
 #resetC{border:0;background:none;color:#7e57c2;font-weight:700;text-decoration:underline;padding:0 2px;min-height:0;font-size:12.5px}
 @media (max-height:700px){#help2{display:none}.cands{max-height:200px}}
 #recH{text-align:center;font-size:clamp(21px,6.2vw,27px);line-height:1.1;white-space:nowrap}
+#go2{transition:background .3s,transform .2s;color:#fff;opacity:1}
+#go2[data-n="0"]{background:linear-gradient(135deg,#f8bbd0,#ec407a);box-shadow:0 6px 14px #ec407a55}
+#go2[data-n="1"]{background:linear-gradient(135deg,#ef5350,#c62828);box-shadow:0 6px 14px #c6282855}
+#go2[data-n="2"]{background:linear-gradient(135deg,#ffb74d,#ef6c00);box-shadow:0 6px 14px #ef6c0055}
+#go2[data-n="3"]{background:linear-gradient(135deg,#66bb6a,#2e7d32);box-shadow:0 6px 16px #2e7d3266;animation:rise .5s both,ready 1.2s .2s ease-in-out infinite}
+#go2[data-n="3"]::after{display:block}
+@keyframes ready{50%{transform:scale(1.04)}}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes slide{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
 @keyframes pop{0%{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1.12)}100%{transform:scale(1)}}
@@ -833,7 +840,7 @@ function start(){
 }
 $('form').addEventListener('submit',e=>{e.preventDefault();audio();if(stage===2){$('start').hidden=true;showDuty()}else start()});
 function showDuty(){const n=$('nm').value.trim()||'S.R';$('dutyName').textContent=n+', you are now a Sales Manager.';$('end').hidden=true;$('duty').hidden=false;$('openOffice').focus()}
-function candUI(){$('cands').innerHTML=CANDS.length?CANDS.map((c,i)=>`<div class="cand"><button type="button" class="pick" data-i="${i}" data-sx="${c[1]}" aria-pressed="${team.includes(c)}">${esc(c[0])}<span>${c[1]==='f'?'Female':'Male'} S.R</span></button><button type="button" class="del" data-d="${i}" aria-label="Remove ${esc(c[0])}">×</button></div>`).join(''):'<p style="grid-column:1/-1;margin:4px 0">No names yet. Add your own S.R names below (at least 3).</p>';$('pickN').textContent=CANDS.length?'Choose 3 to 5 S.R. Selected: '+team.length:'You are now an S.M. Add the names of your own S.Rs (3 to 5).';$('go2').disabled=team.length<3||team.length>5}
+function candUI(){$('cands').innerHTML=CANDS.length?CANDS.map((c,i)=>`<div class="cand"><button type="button" class="pick" data-i="${i}" data-sx="${c[1]}" aria-pressed="${team.includes(c)}">${esc(c[0])}<span>${c[1]==='f'?'Female':'Male'} S.R</span></button><button type="button" class="del" data-d="${i}" aria-label="Remove ${esc(c[0])}">×</button></div>`).join(''):'<p style="grid-column:1/-1;margin:4px 0">No names yet. Add your own S.R names below (at least 3).</p>';$('pickN').textContent=CANDS.length?'Choose 3 to 5 S.R. Selected: '+team.length:'You are now an S.M. Add the names of your own S.Rs (3 to 5).';$('go2').disabled=team.length<3||team.length>5;$('go2').dataset.n=Math.min(team.length,3)}
 let newSx='m';
 $('newSx').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;newSx=b.dataset.s;for(const x of $('newSx').children)x.setAttribute('aria-pressed',x.dataset.s===newSx)});
 function addCand(){const n=$('newNm').value.trim().replace(/\s+/g,' ').slice(0,20);if(!n){$('newNm').focus();return}
