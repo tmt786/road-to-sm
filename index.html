@@ -67,7 +67,7 @@ input{font-size:16px;padding:9px 12px;border-radius:10px;border:2px solid #1e88c
 .acts button:disabled{opacity:.45}
 .acts .snd{flex:0 0 52px;background:#ffffff26;color:#fff}
 .team{display:flex;gap:5px}
-.team button{flex:1;min-width:0;border:2px solid #ffffff33;background:#ffffff14;color:#fff;border-radius:12px;padding:3px 4px;min-height:48px;font-size:12px;line-height:1.1;font-weight:700;overflow:hidden}
+.team button{flex:1;min-width:0;white-space:nowrap;text-overflow:ellipsis;border:2px solid #ffffff33;background:#ffffff14;color:#fff;border-radius:12px;padding:3px 2px;min-height:48px;font-size:11px;letter-spacing:-.2px;line-height:1.1;font-weight:700;overflow:hidden}
 .team button[aria-pressed=true]{border-color:#ffc83d;background:#ffc83d30}
 .team button.q{border-color:#4fc3f7}
 .team button span{display:block;font-weight:500;font-size:11px;color:#d4efff;white-space:nowrap}
@@ -179,7 +179,7 @@ const AMTS=[[25000,20],[50000,22],[100000,20],[200000,14],[300000,8],[400000,5],
 const BIG=[[200000,6],[300000,6],[400000,5],[500000,5],[1000000,3],[1500000,2],[2000000,1],[2500000,1]];
 let per=2,g=null,ac=null,muted=false,dpr=1,stage=1,team=[];
 const T2_AMT=4500000,T2_Q=2,KEYS=['bars','cur','py','vy','st','cam','total','pol'];
-const CANDS=[['Ali Hassan','m'],['Sana Tariq','f'],['Usman Ghani','m'],['Hina Aslam','f'],['Bilal Ahmed','m'],['Maria Iqbal','f'],['Kamran Akhtar','m'],['Nadia Rehman','f']];
+const CANDS=[['Zubair','m'],['Iftikhar','m'],['Miss Saba','f'],['Ahmad','m'],['Miss Kiran','f'],['Zahid','m'],['Latif','m'],['Miss Sadia','f'],['Imran','m'],['Miss Nazia','f']];
 const TCOL=['#00897b','#5d4037','#6a1b9a','#37474f','#c62828'];
 
 const store={get(k){try{return localStorage.getItem(k)||''}catch(e){return''}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -304,7 +304,7 @@ function teamTotal(){return g.team?g.team.reduce((a,m)=>a+(m===g.cm?g.total:m.to
 function qCount(){return g.team?g.team.filter(m=>m.q).length:0}
 function teamUI(){
  if(!g||g.stage!==2){return}
- $('teamRow').innerHTML=g.team.map((m,i)=>{const pol=i===g.ai?g.pol:m.pol,tot=i===g.ai?g.total:m.total;return `<button type="button" data-i="${i}" aria-pressed="${i===g.ai}" class="${m.q?'q':''}">${esc(m.name.split(' ')[0])}${m.q?' ✓':''}<span>${pol}/15 · ${esc(lac(tot))}</span></button>`}).join('');
+ $('teamRow').innerHTML=g.team.map((m,i)=>{const pol=i===g.ai?g.pol:m.pol,tot=i===g.ai?g.total:m.total;return `<button type="button" data-i="${i}" aria-pressed="${i===g.ai}" class="${m.q?'q':''}">${esc(m.name)}${m.q?' ✓':''}<span>${pol}/15 · ${esc(lac(tot))}</span></button>`}).join('');
  $('encN').textContent=g.encOn?'on now':g.help.enc+' left';$('jointN').textContent=g.jointOn?'on now':g.help.joint+' left';
  $('enc').classList.toggle('on',g.encOn);$('joint').classList.toggle('on',g.jointOn);
  $('enc').disabled=!g.encOn&&!g.help.enc;$('joint').disabled=!g.jointOn&&!g.help.joint;
@@ -323,7 +323,7 @@ function land(b){
  b.fixed=true;b.done=true;g.cur=b.i;g.py=b.y;g.vy=0;g.st='stand';g.squash=1;
  const amt=b.amt*(g.jointOn?2:1);
  g.pol++;g.total+=amt;
- g.fl.push({x:g.px,y:b.y+70,t:0,txt:'+'+lac(amt)+(g.jointOn?' (×2)':''),sub:(g.stage===2?g.cm.name.split(' ')[0]+' · ':'')+'Policy '+g.pol,c:'#ffc83d'});
+ g.fl.push({x:g.px,y:b.y+70,t:0,txt:'+'+lac(amt)+(g.jointOn?' (×2)':''),sub:(g.stage===2?g.cm.name+' · ':'')+'Policy '+g.pol,c:'#ffc83d'});
  g.encOn=false;g.jointOn=false;
  for(let k=0;k<16;k++)g.pt.push({x:g.px+(Math.random()-.5)*b.w,y:b.y,vx:(Math.random()-.5)*160,vy:Math.random()*260,t:0,c:Math.random()<.5?'#ffc83d':'#4fc3f7'});
  snd(660,.12,'triangle',.12);setTimeout(()=>snd(990,.16,'triangle',.1),90);
@@ -582,7 +582,7 @@ function drawCeremony(){
  // crew
  const clapNow=c>3.6;
  CREW.forEach((m,i)=>{const tm=g.stage===2&&g.team&&g.team[i];const o=tm?{...m,sex:tm.sex,cloth:tm.sex==='f'?tm.col:'#1f2d4a',tie:tm.col,mous:0}:m;
-  drawHuman(m.x,500,1.02,{...o,pose:clapNow?'clap':'stand',t:c+m.ph,dir:m.x<W/2?1:-1,tag:tm?tm.name.split(' ')[0]+(tm.q?' ✓':''):undefined,crown:tm&&tm.q})});
+  drawHuman(m.x,500,1.02,{...o,pose:clapNow?'clap':'stand',t:c+m.ph,dir:m.x<W/2?1:-1,tag:tm?tm.name+(tm.q?' ✓':''):undefined,crown:tm&&tm.q})});
  // winner
  const wp=c<4.6?'stand':c<5.8?'give':'show';
  const win=drawHuman(WX,WY,WS,{sex:g.sex,pose:wp,dir:1,t:c,});
@@ -654,7 +654,7 @@ function draw(){
  if(g.stage===2){
   const fy=SY(BASE);if(fy<H+10)drawHuman(52,fy,1,{sex:g.sex,cloth:g.sex==='f'?'#1565c0':'#263238',cloth2:'#ffe082',tie:'#ffc83d',pose:g.cheer>0?'wave':'stand',t:g.t,dir:1,tag:'S.M',crown:true});
   const m=g.cm,q=m.q||g.win&&false;
-  drawHuman(g.px,SY(g.py),1,{sex:m.sex,cloth:m.sex==='f'?m.col:'#1f2d4a',tie:m.col,pose:g.st==='stand'?'stand':(g.vy>0?'up':'tuck'),sq:g.squash,dir:1,tag:m.name.split(' ')[0]+(m.q?' ✓':''),crown:m.q});
+  drawHuman(g.px,SY(g.py),1,{sex:m.sex,cloth:m.sex==='f'?m.col:'#1f2d4a',tie:m.col,pose:g.st==='stand'?'stand':(g.vy>0?'up':'tuck'),sq:g.squash,dir:1,tag:m.name+(m.q?' ✓':''),crown:m.q});
   if(g.cheer>0){cx.font='700 16px '+UR;cx.direction='rtl';cx.textAlign='center';cx.lineWidth=4;cx.strokeStyle='#08304d';const yy=SY(g.py)-118;cx.strokeText('شاباش! ہمت کرو',g.px,yy);cx.fillStyle='#ffc83d';cx.fillText('شاباش! ہمت کرو',g.px,yy);cx.direction='ltr'}
  } else drawHuman(g.px,SY(g.py),1,{sex:g.sex,pose:g.st==='stand'?'stand':(g.vy>0?'up':'tuck'),sq:g.squash,dir:1,tag:g.win?'S.M':'S.R',crown:g.win});
  drawRain();drawPerson();
