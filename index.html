@@ -670,10 +670,14 @@ function drawCeremony(){
  cx.fillStyle='#6d4c41';rr(326,440,26,30,4);cx.fill();cx.fillStyle='#2e7d32';for(let i=0;i<6;i++){cx.beginPath();cx.ellipse(339+Math.cos(i)*10,428-i*4,6,13,i-2.5,0,7);cx.fill()}
  // crew
  const clapNow=c>3.6;
- const tl=g.stage===2&&g.team?[...g.team].sort((a,b)=>b.q-a.q):[];let gi=0;
- CREW.forEach((m,i)=>{const tm=tl[i];const o=tm?{...m,sex:tm.sex,cloth:tm.sex==='f'?tm.col:'#1f2d4a',tie:tm.col,mous:0}:m;
-  const hm=drawHuman(m.x,500,1.02,{...o,pose:clapNow?'clap':'stand',t:c+m.ph,dir:m.x<W/2?1:-1,tag:tm?tm.name+(tm.q?' ✓':''):undefined,crown:tm&&tm.q});
-  if(tm&&tm.q){const at=3.9+gi*.5;gi++;if(c>at){drawGarland(hm.neck[0],hm.neck[1],1.02,34*Math.min(1,(c-at)*3+.3));once('gq'+i,()=>{g.flash=.5;snd(988,.15,'triangle',.08)})}}});
+ const qs=g.stage===2&&g.team?g.team.filter(m=>m.q).slice(0,2):[];
+ const rest=g.stage===2&&g.team?g.team.filter(m=>!qs.includes(m)):[];
+ CREW.forEach((m,i)=>{const tm=rest[i];const o=tm?{...m,sex:tm.sex,cloth:tm.sex==='f'?tm.col:'#1f2d4a',tie:tm.col,mous:0}:m;
+  drawHuman(m.x,500,1.02,{...o,pose:clapNow?'clap':'stand',t:c+m.ph,dir:m.x<W/2?1:-1,tag:tm?tm.name:undefined})});
+ // qualified S.Rs stand in front and get garlands
+ qs.forEach((tm,i)=>{const x=i?306:58,dir=i?-1:1;
+  const hm=drawHuman(x,614,1.45,{sex:tm.sex,cloth:tm.sex==='f'?tm.col:'#1f2d4a',tie:tm.col,pose:c>4.9?'clap':'stand',t:c+i,dir,tag:tm.name+' ✓',crown:true});
+  const at=3.9+i*.6;if(c>at){const e=Math.min(1,(c-at)/.5),ee=1-Math.pow(1-e,3);drawGarland(hm.neck[0],hm.neck[1]-(1-ee)*110,1.45,34);once('gq'+i,()=>{g.flash=.5;snd(988,.15,'triangle',.08)})}});
  // winner
  const wp=c<4.6?'stand':c<5.8?'give':'show';
  const win=drawHuman(WX,WY,WS,{sex:g.sex,pose:wp,dir:1,t:c,});
