@@ -167,6 +167,8 @@ input{font-size:16px;padding:9px 12px;border-radius:10px;border:2px solid #1e88c
 #form .how{font-size:12px;line-height:1.35}
 #form .go{min-height:46px;font-size:18px}
 @media (max-height:700px){#form .how{display:none}#form p.tc{margin-top:-6px}.card{gap:8px;padding:14px}.card h2{font-size:25px}.badge{width:64px!important;height:64px!important;font-size:21px!important}.alt{min-height:40px}.go{min-height:46px}.stats b{font-size:17px}}
+.card p.by{margin:2px 0 0;text-align:center;font-size:12.5px;font-weight:700;color:#5e35b1;border-top:1px dashed #b39ddb;padding-top:6px}
+.card p.by span{color:#c2185b;white-space:nowrap}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes slide{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
 @keyframes pop{0%{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1.12)}100%{transform:scale(1)}}
@@ -272,6 +274,7 @@ input{font-size:16px;padding:9px 12px;border-radius:10px;border:2px solid #1e88c
 <script>
 {
 const $=id=>document.getElementById(id);
+for(const c of document.querySelectorAll('.card'))c.insertAdjacentHTML('beforeend','<p class="by">Created by Tahir Mahmood · <span>0323-4215742</span></p>');
 const cv=$('cv'),cx=cv.getContext('2d');
 const W=360,H=640,GAP=112,BASE=60,T_AMT=1600000,T_POL=15,G=1500,V=Math.sqrt(2*G*(GAP+46));
 const PER=[
