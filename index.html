@@ -153,6 +153,20 @@ input{font-size:16px;padding:9px 12px;border-radius:10px;border:2px solid #1e88c
 .go::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff99 50%,transparent 70%);transform:translateX(-130%);animation:sweep 3.2s 1s ease-in-out infinite;pointer-events:none}
 .go:disabled::after{display:none}
 .bump{animation:bump .45s ease-out}
+.ov{align-items:flex-start;padding:10px}
+.ov>.card{margin:auto}
+#form{gap:7px;padding:14px 14px 12px}
+#form h2{font-size:26px}
+#form p{font-size:14px;line-height:1.3}
+#form .tgt b{font-size:20px}
+#form .tgt div{padding:4px 10px}
+#form input{padding:7px 12px}
+#form .chips{gap:5px}
+#form .chips button{min-height:34px;padding:3px 10px;font-size:13px}
+#form label{font-size:12.5px}
+#form .how{font-size:12px;line-height:1.35}
+#form .go{min-height:46px;font-size:18px}
+@media (max-height:700px){#form .how{display:none}#form p.tc{margin-top:-6px}.card{gap:8px;padding:14px}.card h2{font-size:25px}.badge{width:64px!important;height:64px!important;font-size:21px!important}.alt{min-height:40px}.go{min-height:46px}.stats b{font-size:17px}}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes slide{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
 @keyframes pop{0%{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1.12)}100%{transform:scale(1)}}
