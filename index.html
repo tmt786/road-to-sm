@@ -395,7 +395,7 @@ function teamUI(){
  $('enc').classList.toggle('on',g.encOn);$('joint').classList.toggle('on',g.jointOn);
  $('enc').disabled=!g.encOn&&!g.help.enc;$('joint').disabled=!g.jointOn&&!g.help.joint;
 }
-$('teamRow').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!g||g.over||g.st!=='stand')return;const i=+b.dataset.i;if(i===g.ai)return;saveM();loadM(i);g.encOn=false;snd(520,.08,'triangle',.08);teamUI();hud()});
+$('teamRow').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!g||g.over||g.st!=='stand')return;const i=+b.dataset.i;if(i===g.ai)return;saveM();loadM(i);g.encOn=false;snd(520,.08,'triangle',.08);g.fl=g.fl.filter(f=>!f.sw);g.fl.push({sw:1,x:W/2,y:g.py+190,t:0,txt:'Now climbing: '+g.cm.name,sub:'New area, new challenge',c:'#ffc83d'});teamUI();hud()});
 $('enc').onclick=()=>{if(!g||g.over||g.encOn||!g.help.enc)return;g.help.enc--;g.encOn=true;g.cheer=2;audio();snd(700,.12,'triangle',.1);setTimeout(()=>snd(880,.14,'triangle',.1),100);g.fl.push({x:g.px,y:g.py+120,t:0,txt:'Shabash!',sub:'Encouraged: wider, slower bar',c:'#4fc3f7'});teamUI()};
 $('joint').onclick=()=>{if(!g||g.over||g.jointOn||!g.help.joint)return;g.help.joint--;g.jointOn=true;audio();snd(600,.12,'triangle',.1);g.fl.push({x:g.px,y:g.py+120,t:0,txt:'Joint call',sub:'Next policy ×2',c:'#ffc83d'});teamUI()};
 $('snd2').onclick=()=>{muted=!muted;$('snd2').textContent=muted?'Muted':'Sound';$('mute').textContent=muted?'Muted':'Sound'};
@@ -489,21 +489,29 @@ function clock(){
 function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
 const SY=y=>H-(y-g.cam);
 
+const THEMES=[
+ {top:'#2f97d9',bot:'#a8dcf7',sun:'#ffe58a',glow:'#fff7d0',near:'#1d5f8f',far:'#8cc4e6',cl:'#ffffffb0',win:'#ffc83d55'},
+ {top:'#ff6a5c',bot:'#ffc58a',sun:'#fff3c4',glow:'#ffe7b0',near:'#5a2a4a',far:'#d98a7e',cl:'#fff1e0a0',win:'#ffd54f99'},
+ {top:'#0b1d3a',bot:'#2f5591',sun:'#f5f3ce',glow:'#dfe9ff',near:'#0a1428',far:'#22406b',cl:'#ffffff30',win:'#ffd54fdd',stars:1},
+ {top:'#2fb592',bot:'#c9f2da',sun:'#fffbd0',glow:'#f4ffe0',near:'#1e5f50',far:'#8fd1bd',cl:'#ffffffb0',win:'#ffe08255'},
+ {top:'#7b2ff0',bot:'#ffb1c8',sun:'#ffe0f0',glow:'#ffd6ec',near:'#3d1b5a',far:'#a77cc4',cl:'#ffffff80',win:'#ffd54faa'}];
+const stars=Array.from({length:60},()=>({x:Math.random()*W,y:Math.random()*H*.7,r:Math.random()*1.4+.4,p:Math.random()*6}));
 function drawBg(){
- const h=g.cam;const k=Math.min(1,h/1800);
+ const h=g.cam;const T=THEMES[g.stage===2?g.ai%THEMES.length:0];
  const gr=cx.createLinearGradient(0,0,0,H);
- gr.addColorStop(0,`hsl(205,78%,${56-k*8}%)`);gr.addColorStop(1,`hsl(198,88%,${80-k*4}%)`);
+ gr.addColorStop(0,T.top);gr.addColorStop(1,T.bot);
  cx.fillStyle=gr;cx.fillRect(0,0,W,H);
+ if(T.stars){for(const st of stars){cx.globalAlpha=.5+.5*Math.sin(g.t*2+st.p);cx.fillStyle='#fff';cx.beginPath();cx.arc(st.x,st.y,st.r,0,7);cx.fill()}cx.globalAlpha=1}
  // sun / moon
- const sg=cx.createRadialGradient(290,130,10,290,130,140);sg.addColorStop(0,'#fff7d0cc');sg.addColorStop(1,'#fff7d000');cx.fillStyle=sg;cx.fillRect(140,0,220,280);
- cx.fillStyle='#ffe58a';cx.beginPath();cx.arc(290,130+h*.02%40,26,0,7);cx.fill();
+ const sg=cx.createRadialGradient(290,130,10,290,130,140);sg.addColorStop(0,T.glow+'cc');sg.addColorStop(1,T.glow+'00');cx.fillStyle=sg;cx.fillRect(140,0,220,280);
+ cx.fillStyle=T.sun;cx.beginPath();cx.arc(290,130+h*.02%40,26,0,7);cx.fill();
  // clouds
- cx.fillStyle='#ffffffb0';
+ cx.fillStyle=T.cl;
  for(const c of clouds){const y=H-((c.y-h*.5)%2400+2400)%2400*.4-40;const x=(c.x+g.t*8*c.s)%(W+80)-40;cx.beginPath();cx.ellipse(x,y,38*c.s,13*c.s,0,0,7);cx.ellipse(x+24*c.s,y-8*c.s,24*c.s,13*c.s,0,0,7);cx.fill()}
  // skyline
- const fy=H+h*.2;cx.fillStyle='#8cc4e6';for(const b of city)cx.fillRect(b.x+12,fy-b.h*1.25,b.w*.8,b.h*1.25+300);
+ const fy=H+h*.2;cx.fillStyle=T.far;for(const b of city)cx.fillRect(b.x+12,fy-b.h*1.25,b.w*.8,b.h*1.25+300);
  const by=H+h*.35;
- if(by-180<H){for(const b of city){cx.fillStyle='#1d5f8f';cx.fillRect(b.x,by-b.h,b.w,b.h+200);cx.fillStyle='#ffc83d55';for(let wy=by-b.h+8;wy<by-6;wy+=14)for(let wx=b.x+4;wx<b.x+b.w-5;wx+=8)if((wx*7+wy*3+b.win*100)%5<2)cx.fillRect(wx,wy,3,6)}}
+ if(by-180<H){for(const b of city){cx.fillStyle=T.near;cx.fillRect(b.x,by-b.h,b.w,b.h+200);cx.fillStyle=T.win;for(let wy=by-b.h+8;wy<by-6;wy+=14)for(let wx=b.x+4;wx<b.x+b.w-5;wx+=8)if((wx*7+wy*3+b.win*100)%5<2)cx.fillRect(wx,wy,3,6)}}
 }
 function drawBar(b){
  const y=SY(b.y);if(y<-40||y>H+40)return;
